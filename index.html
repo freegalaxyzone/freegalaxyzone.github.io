@@ -37,6 +37,20 @@
     color: #b9c4ef;
     text-shadow: 0 0 14px rgba(120, 140, 255, 0.6);
   }
+  .photo-link { margin-top: 34px; display: block; text-decoration: none; }
+  .photo-link img {
+    width: min(340px, 78vw);
+    border-radius: 14px;
+    border: 1px solid rgba(170, 190, 255, 0.55);
+    box-shadow: 0 0 24px rgba(120, 110, 255, 0.55), 0 0 60px rgba(80, 60, 255, 0.3);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    display: block;
+  }
+  .photo-link:hover img {
+    transform: scale(1.03);
+    box-shadow: 0 0 34px rgba(150, 140, 255, 0.8), 0 0 80px rgba(90, 70, 255, 0.45);
+  }
+  .photo-hint { margin-top: 12px; font-size: 0.9em; color: #8d99c9; text-shadow: none; }
 </style>
 </head>
 <body>
@@ -44,6 +58,10 @@
 <div class="content">
   <h1>🌌 Free Galaxy Zone</h1>
   <p>欢迎来到 Free Galaxy Zone</p>
+  <a class="photo-link" href="photo.jpg" target="_blank">
+    <img src="photo.jpg" alt="Free Galaxy Zone">
+  </a>
+  <p class="photo-hint">点击照片查看大图</p>
 </div>
 <script>
   const canvas = document.getElementById('stars');
@@ -110,4 +128,3 @@
 </script>
 </body>
 </html>
-<!-- redeploy -->
