@@ -51,6 +51,24 @@
     box-shadow: 0 0 34px rgba(150, 140, 255, 0.8), 0 0 80px rgba(90, 70, 255, 0.45);
   }
   .photo-hint { margin-top: 12px; font-size: 0.9em; color: #8d99c9; text-shadow: none; }
+  .gallery {
+    margin-top: 26px;
+    display: flex; flex-wrap: wrap; gap: 18px;
+    justify-content: center;
+  }
+  .gallery a { display: block; text-decoration: none; }
+  .gallery img {
+    width: min(200px, 42vw);
+    border-radius: 12px;
+    border: 1px solid rgba(170, 190, 255, 0.55);
+    box-shadow: 0 0 20px rgba(120, 110, 255, 0.5), 0 0 50px rgba(80, 60, 255, 0.28);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    display: block;
+  }
+  .gallery a:hover img {
+    transform: scale(1.04);
+    box-shadow: 0 0 30px rgba(150, 140, 255, 0.8), 0 0 70px rgba(90, 70, 255, 0.45);
+  }
 </style>
 </head>
 <body>
@@ -62,6 +80,10 @@
     <img src="photo.jpg" alt="Free Galaxy Zone">
   </a>
   <p class="photo-hint">点击照片查看大图</p>
+  <div class="gallery">
+    <a href="photo2.jpg" target="_blank"><img src="photo2.jpg" alt="照片 2"></a>
+    <a href="photo3.jpg" target="_blank"><img src="photo3.jpg" alt="照片 3"></a>
+  </div>
 </div>
 <script>
   const canvas = document.getElementById('stars');
