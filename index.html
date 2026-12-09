@@ -51,6 +51,8 @@
     box-shadow: 0 0 34px rgba(150, 140, 255, 0.8), 0 0 80px rgba(90, 70, 255, 0.45);
   }
   .photo-hint { margin-top: 12px; font-size: 0.9em; color: #8d99c9; text-shadow: none; }
+  .en-sub { margin-top: 10px; font-size: clamp(0.95em, 2.4vw, 1.1em); color: #cdd6f7; letter-spacing: 0.12em; text-shadow: 0 0 14px rgba(120, 140, 255, 0.6); }
+  .caption { margin-top: 8px; font-size: 0.88em; color: #aab6e8; letter-spacing: 0.06em; text-align: center; }
   .gallery {
     margin-top: 26px;
     display: flex; flex-wrap: wrap; gap: 18px;
@@ -76,14 +78,17 @@
 <div class="content">
   <h1>🌌 Free Galaxy Zone</h1>
   <p>欢迎来到 Free Galaxy Zone</p>
+  <p class="en-sub">Welcome to the Infinite Universe</p>
   <a class="photo-link" href="photo.jpg" target="_blank">
     <img src="photo.jpg" alt="Free Galaxy Zone">
   </a>
-  <p class="photo-hint">点击照片查看大图</p>
+  <p class="caption">Chinese Academy of Sciences · Academic Hall</p>
+  <p class="photo-hint">点击照片查看大图 · Click to view full size</p>
   <div class="gallery">
-    <a href="photo2.jpg" target="_blank"><img src="photo2.jpg" alt="照片 2"></a>
-    <a href="photo3.jpg" target="_blank"><img src="photo3.jpg" alt="照片 3"></a>
+    <a href="photo2.jpg" target="_blank"><img src="photo2.jpg" alt="On the Journey"></a>
+    <a href="photo3.jpg" target="_blank"><img src="photo3.jpg" alt="Ready for Takeoff"></a>
   </div>
+  <p class="caption">On the Journey · Ready for Takeoff</p>
 </div>
 <script>
   const canvas = document.getElementById('stars');
