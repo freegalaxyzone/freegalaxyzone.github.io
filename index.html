@@ -142,6 +142,34 @@
   .contact-card .email a:hover { color: #0066cc; }
   .contact-card .note { margin-top: 12px; font-size: 14px; line-height: 1.6; color: #6e6e73; }
 
+  /* ---- Video ---- */
+  .video-block { margin-top: 48px; }
+  .video-block h3 { font-size: 21px; font-weight: 600; text-align: center; }
+  .video-block p { margin-top: 8px; font-size: 15px; line-height: 1.6; color: #6e6e73; text-align: center; }
+  .video-wrap {
+    position: relative;
+    margin: 24px auto 0;
+    max-width: 860px;
+    border-radius: 18px;
+    overflow: hidden;
+    background: #000;
+    border: 1px solid #d2d2d7;
+  }
+  .video-wrap.portrait { max-width: 360px; }
+  .video-wrap video { width: 100%; display: block; }
+  .fs-btn {
+    position: absolute;
+    right: 12px; bottom: 12px;
+    padding: 8px 14px;
+    font-size: 14px; font-weight: 600;
+    color: #fff;
+    background: rgba(0, 0, 0, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .fs-btn:hover { background: rgba(0, 0, 0, 0.75); }
+
   /* ---- Footer ---- */
   footer {
     background: #f5f5f7;
@@ -166,6 +194,7 @@
     <a class="nav-logo" href="#">🌌 Free Galaxy Zone</a>
     <div class="nav-links">
       <a href="#gallery">Gallery</a>
+      <a href="#video">Video</a>
       <a href="#explore">Explore</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
@@ -203,6 +232,29 @@
           <p>At the airport, ready for the next adventure.<br>机场出发，下一段旅程即将开始。</p>
           <p class="more"><a href="photo3.jpg" target="_blank">View full size &gt;</a></p>
         </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="video">
+  <div class="section-inner">
+    <h2>Video</h2>
+    <p class="section-sub">Moments in motion — tap the button on a video to watch it fullscreen.<br>动态瞬间 — 点视频上的按钮可全屏观看。</p>
+    <div class="video-block">
+      <h3>At the Beach</h3>
+      <p>海边 · A day by the sea.</p>
+      <div class="video-wrap">
+        <video id="beachVideo" src="beach-video.mp4" controls playsinline preload="metadata"></video>
+        <button class="fs-btn" id="beachFs" type="button">⛶ 横屏观看</button>
+      </div>
+    </div>
+    <div class="video-block">
+      <h3>Colored Pencil Anime</h3>
+      <p>彩铅动漫 · A gentle smile.</p>
+      <div class="video-wrap portrait">
+        <video id="animeVideo" src="anime-video.mp4" controls playsinline preload="metadata" loop></video>
+        <button class="fs-btn" id="animeFs" type="button">⛶ 全屏观看</button>
       </div>
     </div>
   </div>
@@ -321,6 +373,19 @@
     requestAnimationFrame(draw);
   }
   requestAnimationFrame(draw);
+
+  /* ---- Video fullscreen ---- */
+  function openVideoFullscreen(video, landscape) {
+    if (video.requestFullscreen) video.requestFullscreen();
+    else if (video.webkitEnterFullscreen) video.webkitEnterFullscreen();
+    else if (video.webkitRequestFullscreen) video.webkitRequestFullscreen();
+    if (landscape && screen.orientation && screen.orientation.lock) {
+      screen.orientation.lock('landscape').catch(function(){});
+    }
+    video.play();
+  }
+  document.getElementById('beachFs').addEventListener('click', function(){ openVideoFullscreen(document.getElementById('beachVideo'), true); });
+  document.getElementById('animeFs').addEventListener('click', function(){ openVideoFullscreen(document.getElementById('animeVideo'), false); });
 </script>
 </body>
 </html>
