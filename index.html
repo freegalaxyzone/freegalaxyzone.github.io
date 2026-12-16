@@ -8,8 +8,13 @@
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body {
     font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif;
-    color: #1d1d1f;
-    background: #fbfbfd;
+    color: #f5f5f7;
+    background:
+      radial-gradient(ellipse 80% 60% at 20% 10%, rgba(128, 0, 255, 0.28), transparent 60%),
+      radial-gradient(ellipse 70% 55% at 85% 25%, rgba(0, 120, 255, 0.22), transparent 60%),
+      radial-gradient(ellipse 60% 50% at 60% 80%, rgba(255, 0, 128, 0.16), transparent 60%),
+      #030014;
+    background-attachment: fixed;
     -webkit-font-smoothing: antialiased;
   }
   a { text-decoration: none; color: #0066cc; }
@@ -19,19 +24,19 @@
   nav {
     position: sticky; top: 0; z-index: 100;
     height: 48px;
-    background: rgba(251, 251, 253, 0.8);
+    background: rgba(3, 0, 20, 0.75);
     backdrop-filter: saturate(180%) blur(20px);
     -webkit-backdrop-filter: saturate(180%) blur(20px);
-    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
   }
   .nav-inner {
     max-width: 1024px; height: 48px; margin: 0 auto; padding: 0 22px;
     display: flex; align-items: center; justify-content: space-between;
   }
-  .nav-logo { font-size: 17px; font-weight: 600; color: #1d1d1f; }
+  .nav-logo { font-size: 17px; font-weight: 600; color: #f5f5f7; }
   .nav-logo:hover { text-decoration: none; }
   .nav-links { display: flex; gap: 28px; }
-  .nav-links a { font-size: 13px; color: #1d1d1f; opacity: 0.85; }
+  .nav-links a { font-size: 13px; color: #f5f5f7; opacity: 0.85; }
   .nav-links a:hover { opacity: 1; text-decoration: none; }
 
   /* ---- Hero (dark galaxy) ---- */
@@ -41,13 +46,9 @@
     text-align: center;
     padding: 110px 22px 90px;
     color: #f5f5f7;
-    background:
-      radial-gradient(ellipse 80% 60% at 20% 15%, rgba(128, 0, 255, 0.28), transparent 60%),
-      radial-gradient(ellipse 70% 55% at 85% 30%, rgba(0, 120, 255, 0.22), transparent 60%),
-      radial-gradient(ellipse 60% 50% at 60% 85%, rgba(255, 0, 128, 0.16), transparent 60%),
-      #030014;
+    background: transparent;
   }
-  #stars { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
+  #stars { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
   .hero-inner { position: relative; z-index: 1; }
   .hero h1 {
     font-size: clamp(40px, 7vw, 64px);
@@ -67,9 +68,9 @@
   .hero .cta a { color: #2997ff; }
 
   /* ---- Sections ---- */
-  section { padding: 84px 22px; }
+  section { padding: 84px 22px; position: relative; z-index: 1; }
   .section-inner { max-width: 1024px; margin: 0 auto; }
-  .section-gray { background: #f5f5f7; }
+  .section-gray { background: rgba(255, 255, 255, 0.04); }
   h2 {
     font-size: clamp(28px, 4.5vw, 40px);
     font-weight: 600; letter-spacing: -0.02em; line-height: 1.15;
@@ -77,7 +78,7 @@
   }
   .section-sub {
     margin-top: 14px;
-    font-size: 17px; line-height: 1.5; color: #6e6e73;
+    font-size: 17px; line-height: 1.5; color: #aab4e0;
     text-align: center; max-width: 640px; margin-left: auto; margin-right: auto;
   }
 
@@ -91,8 +92,8 @@
     align-items: stretch;
   }
   .card {
-    background: #fff;
-    border: 1px solid #d2d2d7;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.16);
     border-radius: 18px;
     overflow: hidden;
     transition: box-shadow 0.25s ease, transform 0.25s ease;
@@ -107,7 +108,7 @@
   .card img.portrait { aspect-ratio: 3 / 4; object-fit: cover; object-position: top; }
   .card-body { padding: 20px 20px 22px; }
   .card-body h3 { font-size: 19px; font-weight: 600; letter-spacing: -0.01em; }
-  .card-body p { margin-top: 6px; font-size: 14px; line-height: 1.5; color: #6e6e73; }
+  .card-body p { margin-top: 6px; font-size: 14px; line-height: 1.5; color: #aab4e0; }
   .card-body .more { margin-top: 12px; font-size: 14px; }
 
   /* ---- Feature columns ---- */
@@ -118,36 +119,36 @@
     gap: 20px;
   }
   .feature {
-    background: #fff;
-    border: 1px solid #d2d2d7;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.16);
     border-radius: 18px;
     padding: 28px 24px;
     text-align: center;
   }
   .feature .icon { font-size: 34px; }
   .feature h3 { margin-top: 14px; font-size: 19px; font-weight: 600; }
-  .feature p { margin-top: 8px; font-size: 14px; line-height: 1.6; color: #6e6e73; }
+  .feature p { margin-top: 8px; font-size: 14px; line-height: 1.6; color: #aab4e0; }
 
   /* ---- Contact card ---- */
   .contact-card {
     margin: 48px auto 0;
     max-width: 560px;
-    background: #fff;
-    border: 1px solid #d2d2d7;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.16);
     border-radius: 18px;
     padding: 40px 28px;
     text-align: center;
   }
-  .contact-card .label { font-size: 14px; color: #6e6e73; letter-spacing: 0.04em; }
+  .contact-card .label { font-size: 14px; color: #aab4e0; letter-spacing: 0.04em; }
   .contact-card .email { margin-top: 12px; font-size: clamp(19px, 3.4vw, 24px); font-weight: 600; letter-spacing: -0.01em; }
-  .contact-card .email a { color: #1d1d1f; }
+  .contact-card .email a { color: #f5f5f7; }
   .contact-card .email a:hover { color: #0066cc; }
-  .contact-card .note { margin-top: 12px; font-size: 14px; line-height: 1.6; color: #6e6e73; }
+  .contact-card .note { margin-top: 12px; font-size: 14px; line-height: 1.6; color: #aab4e0; }
 
   /* ---- Video ---- */
   .video-block { margin-top: 48px; }
   .video-block h3 { font-size: 21px; font-weight: 600; text-align: center; }
-  .video-block p { margin-top: 8px; font-size: 15px; line-height: 1.6; color: #6e6e73; text-align: center; }
+  .video-block p { margin-top: 8px; font-size: 15px; line-height: 1.6; color: #aab4e0; text-align: center; }
   .video-wrap {
     position: relative;
     margin: 24px auto 0;
@@ -155,7 +156,7 @@
     border-radius: 18px;
     overflow: hidden;
     background: #000;
-    border: 1px solid #d2d2d7;
+    border: 1px solid rgba(255, 255, 255, 0.2);
   }
   .video-wrap.portrait { max-width: 360px; }
   .video-wrap video { width: 100%; display: block; }
@@ -174,10 +175,10 @@
 
   /* ---- Footer ---- */
   footer {
-    background: #f5f5f7;
-    border-top: 1px solid #d2d2d7;
+    background: rgba(3, 0, 20, 0.6);
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
     padding: 28px 22px 34px;
-    font-size: 12px; line-height: 1.6; color: #6e6e73;
+    font-size: 12px; line-height: 1.6; color: #aab4e0;
   }
   .footer-inner { max-width: 1024px; margin: 0 auto; }
 
@@ -199,7 +200,6 @@
   <div class="nav-inner">
     <a class="nav-logo" href="#">🌌 Free Galaxy Zone</a>
     <div class="nav-links">
-      <a href="#gallery">Gallery</a>
       <a href="#video">Video</a>
       <a href="#explore">Explore</a>
       <a href="#about">About</a>
@@ -214,34 +214,10 @@
     <h1>Free Galaxy Zone</h1>
     <p class="tagline">Welcome to the Infinite Universe.</p>
     <p class="sub">欢迎来到 Free Galaxy Zone</p>
-    <p class="cta"><a href="#gallery">View the Gallery &gt;</a></p>
+    <p class="cta"><a href="#video">Watch the Video &gt;</a></p>
   </div>
 </header>
 
-<section id="gallery">
-  <div class="section-inner">
-    <h2>Gallery</h2>
-    <p class="section-sub">Moments from the journey — every photo opens full size. Click any image to view it in detail.</p>
-    <div class="gallery-grid">
-      <div class="card">
-        <a href="photo2.jpg" target="_blank"><img class="portrait" src="photo2.jpg" alt="On the Journey"></a>
-        <div class="card-body">
-          <h3>On the Journey</h3>
-          <p>On the road, on the way to somewhere new.<br>在路上，前往新的远方。</p>
-          <p class="more"><a href="photo2.jpg" target="_blank">View full size &gt;</a></p>
-        </div>
-      </div>
-      <div class="card">
-        <a href="photo3.jpg" target="_blank"><img class="portrait" src="photo3.jpg" alt="Ready for Takeoff"></a>
-        <div class="card-body">
-          <h3>Ready for Takeoff</h3>
-          <p>At the airport, ready for the next adventure.<br>机场出发，下一段旅程即将开始。</p>
-          <p class="more"><a href="photo3.jpg" target="_blank">View full size &gt;</a></p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
 
 <section id="video">
   <div class="section-inner">
@@ -267,14 +243,6 @@
       <div class="video-wrap">
         <video id="beachVideo" src="beach-video.mp4" controls playsinline preload="metadata"></video>
         <button class="fs-btn" id="beachFs" type="button">⛶ 横屏观看</button>
-      </div>
-    </div>
-    <div class="video-block">
-      <h3>Colored Pencil Anime</h3>
-      <p>彩铅动漫 · A gentle smile.</p>
-      <div class="video-wrap portrait">
-        <video id="animeVideo" src="anime-video.mp4" controls playsinline preload="metadata" loop></video>
-        <button class="fs-btn" id="animeFs" type="button">⛶ 全屏观看</button>
       </div>
     </div>
   </div>
@@ -336,9 +304,8 @@
   let W, H, stars = [], meteors = [];
 
   function resize() {
-    const hero = canvas.parentElement;
-    W = canvas.width = hero.offsetWidth;
-    H = canvas.height = hero.offsetHeight;
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = window.innerHeight;
     stars = [];
     const count = Math.floor(W * H / 3500);
     for (let i = 0; i < count; i++) {
@@ -405,7 +372,6 @@
     video.play();
   }
   document.getElementById('beachFs').addEventListener('click', function(){ openVideoFullscreen(document.getElementById('beachVideo'), true); });
-  document.getElementById('animeFs').addEventListener('click', function(){ openVideoFullscreen(document.getElementById('animeVideo'), false); });
 </script>
 </body>
 </html>
