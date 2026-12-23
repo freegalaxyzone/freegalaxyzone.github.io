@@ -2,7 +2,7 @@
 <rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd"><channel>
 <title>Lillian's Muse</title><link>https://freegalaxyzone.github.io/</link><language>zh-cn</language>
 <description>经济、产业与人生选择，适合开车和睡前收听。</description>
-<itunes:author>Lillian财经杂谈</itunes:author>
+<author>Lillian财经杂谈</author><managingEditor>wilbur.king@hotmail.com (Lillian财经杂谈)</managingEditor><category>Business</category><itunes:author>Lillian财经杂谈</itunes:author>
 <itunes:owner><itunes:name>Lillian财经杂谈</itunes:name><itunes:email>wilbur.king@hotmail.com</itunes:email></itunes:owner>
 <itunes:category text="Business"><itunes:category text="Investing"/></itunes:category>
 <itunes:explicit>false</itunes:explicit>
