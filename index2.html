@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Galaxy Zone</title>
+<style>body,body *{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;-webkit-touch-callout:none;}input,textarea,select,[contenteditable="true"]{-webkit-user-select:text;-moz-user-select:text;-ms-user-select:text;user-select:text;}video{-webkit-user-select:none;user-select:none;}
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif;
+    color: #f5f5f7;
+    background:
+      radial-gradient(ellipse 80% 60% at 20% 10%, rgba(128, 0, 255, 0.28), transparent 60%),
+      radial-gradient(ellipse 70% 55% at 85% 25%, rgba(0, 120, 255, 0.22), transparent 60%),
+      radial-gradient(ellipse 60% 50% at 60% 80%, rgba(255, 0, 128, 0.16), transparent 60%),
+      #030014;
+    background-attachment: fixed;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { text-decoration: none; color: #0066cc; }
+  a:hover { text-decoration: underline; }
+
+  /* ---- Top navigation ---- */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    height: 48px;
+    background: rgba(3, 0, 20, 0.75);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+  .nav-inner {
+    max-width: 1024px; height: 48px; margin: 0 auto; padding: 0 22px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-logo { font-size: 17px; font-weight: 600; color: #f5f5f7; }
+  .nav-logo:hover { text-decoration: none; }
+  .nav-links { display: flex; gap: 28px; }
+  .nav-links a { font-size: 13px; color: #f5f5f7; opacity: 0.85; }
+  .nav-links a:hover { opacity: 1; text-decoration: none; }
+
+  /* ---- Hero (dark galaxy) ---- */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    padding: 110px 22px 90px;
+    color: #f5f5f7;
+    background: transparent;
+  }
+  #stars { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+  .hero-inner { position: relative; z-index: 1; }
+  .hero h1 {
+    font-size: clamp(40px, 7vw, 64px);
+    font-weight: 700; letter-spacing: -0.02em; line-height: 1.05;
+    text-shadow: 0 0 24px rgba(150, 180, 255, 0.8);
+  }
+  .hero .tagline {
+    margin-top: 16px;
+    font-size: clamp(19px, 3vw, 26px);
+    font-weight: 400; color: #e8ecff;
+  }
+  .hero .sub {
+    margin-top: 10px;
+    font-size: 17px; color: #aab4e0;
+  }
+  .hero .cta { margin-top: 28px; font-size: 17px; }
+  .hero .cta a { color: #2997ff; }
+
+  /* ---- Sections ---- */
+  section { padding: 84px 22px; position: relative; z-index: 1; }
+  .section-inner { max-width: 1024px; margin: 0 auto; }
+  .section-gray { background: rgba(255, 255, 255, 0.04); }
+  h2 {
+    font-size: clamp(28px, 4.5vw, 40px);
+    font-weight: 600; letter-spacing: -0.02em; line-height: 1.15;
+    text-align: center;
+  }
+  .section-sub {
+    margin-top: 14px;
+    font-size: 17px; line-height: 1.5; color: #aab4e0;
+    text-align: center; max-width: 640px; margin-left: auto; margin-right: auto;
+  }
+
+  /* ---- Gallery cards ---- */
+  .gallery-grid {
+    margin: 48px auto 0;
+    max-width: 820px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    align-items: stretch;
+  }
+  .card {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 18px;
+    overflow: hidden;
+    transition: box-shadow 0.25s ease, transform 0.25s ease;
+  }
+  .card:hover {
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+    transform: translateY(-2px);
+  }
+  .card a { display: block; }
+  .card a:hover { text-decoration: none; }
+  .card img { width: 100%; display: block; aspect-ratio: 4 / 3; object-fit: cover; }
+  .card img.portrait { aspect-ratio: 3 / 4; object-fit: cover; object-position: top; }
+  .card-body { padding: 20px 20px 22px; }
+  .card-body h3 { font-size: 19px; font-weight: 600; letter-spacing: -0.01em; }
+  .card-body p { margin-top: 6px; font-size: 14px; line-height: 1.5; color: #aab4e0; }
+  .card-body .more { margin-top: 12px; font-size: 14px; }
+
+  /* ---- Feature columns ---- */
+  .feature-grid {
+    margin-top: 48px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .feature {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 18px;
+    padding: 28px 24px;
+    text-align: center;
+  }
+  .feature .icon { font-size: 34px; }
+  .feature h3 { margin-top: 14px; font-size: 19px; font-weight: 600; }
+  .feature p { margin-top: 8px; font-size: 14px; line-height: 1.6; color: #aab4e0; }
+
+  /* ---- Contact card ---- */
+  .contact-card {
+    margin: 48px auto 0;
+    max-width: 560px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 18px;
+    padding: 40px 28px;
+    text-align: center;
+  }
+  .contact-card .label { font-size: 14px; color: #aab4e0; letter-spacing: 0.04em; }
+  .contact-card .email { margin-top: 12px; font-size: clamp(19px, 3.4vw, 24px); font-weight: 600; letter-spacing: -0.01em; }
+  .contact-card .email a { color: #f5f5f7; }
+  .contact-card .email a:hover { color: #0066cc; }
+  .contact-card .note { margin-top: 12px; font-size: 14px; line-height: 1.6; color: #aab4e0; }
+
+  /* ---- Video ---- */
+  .video-block { margin-top: 48px; }
+  .video-block h3 { font-size: 21px; font-weight: 600; text-align: center; }
+  .video-block p { margin-top: 8px; font-size: 15px; line-height: 1.6; color: #aab4e0; text-align: center; }
+  .video-wrap {
+    position: relative;
+    margin: 24px auto 0;
+    max-width: 860px;
+    border-radius: 18px;
+    overflow: hidden;
+    background: #000;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+  .video-wrap.portrait { max-width: 360px; }
+  .video-wrap video { width: 100%; display: block; }
+  .fs-btn {
+    position: absolute;
+    right: 12px; bottom: 12px;
+    padding: 8px 14px;
+    font-size: 14px; font-weight: 600;
+    color: #fff;
+    background: rgba(0, 0, 0, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .fs-btn:hover { background: rgba(0, 0, 0, 0.75); }
+
+  /* ---- Footer ---- */
+  footer {
+    background: rgba(3, 0, 20, 0.6);
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 28px 22px 34px;
+    font-size: 12px; line-height: 1.6; color: #aab4e0;
+  }
+  .footer-inner { max-width: 1024px; margin: 0 auto; }
+
+  @media (max-width: 768px) {
+    .feature-grid { grid-template-columns: 1fr; }
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .card-body { padding: 14px 14px 16px; }
+    .card-body h3 { font-size: 16px; }
+    .card-body p { font-size: 13px; }
+    .nav-links { display: none; }
+    section { padding: 60px 22px; }
+    .hero { padding: 80px 22px 70px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" href="#">🌌 Free Galaxy Zone</a>
+    <div class="nav-links">
+      <a href="#video">Video</a>
+      <a href="#explore">Explore</a>
+      <a href="#about">About</a>
+      
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <canvas id="stars"></canvas>
+  <div class="hero-inner">
+    <h1>Free Galaxy Zone</h1>
+    <p class="tagline">Welcome to the Infinite Universe.</p>
+    <p class="sub">欢迎来到 Free Galaxy Zone</p>
+    <p class="cta"><a href="#video">Watch the Video &gt;</a></p>
+  </div>
+</header>
+
+
+<section id="video">
+  <div class="section-inner">
+    <h2>Video</h2>
+    <p class="section-sub">Moments in motion — tap the button on a video to watch it fullscreen.<br>动态瞬间 — 点视频上的按钮可全屏观看。</p>
+    <div style="background:#222;padding:20px;border-radius:16px;margin:20px"><h2>中国经济未来20年发展预测（中日经济对比）</h2><a href="read.html" style="color:#8cf">阅读全文</a></div>
+    <div class="video-block">
+      <h3>At the Beach</h3>
+      <p>海边 · A day by the sea.</p>
+      <div class="video-wrap">
+        <video id="beachVideo" src="beach-video.mp4" controls controlsList="nodownload" oncontextmenu="return false" playsinline preload="metadata"></video>
+        <button class="fs-btn" id="beachFs" type="button">⛶ 横屏观看</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="explore" class="section-gray">
+  <div class="section-inner">
+    <h2>Explore the Infinite</h2>
+    <p class="section-sub">A personal corner of the universe — stars above, journeys below, and moments worth keeping.</p>
+    <div class="feature-grid">
+      <div class="feature">
+        <div class="icon">✨</div>
+        <h3>Infinite Universe</h3>
+        <p>Look up. The sky is full of stars, and every one of them is a story waiting to be told.</p>
+      </div>
+      <div class="feature">
+        <div class="icon">🧳</div>
+        <h3>The Journey</h3>
+        <p>Travel light, travel far. Every departure is the beginning of a new chapter.</p>
+      </div>
+      <div class="feature">
+        <div class="icon">📸</div>
+        <h3>Moments</h3>
+        <p>Some moments pass in a second. A photo keeps them shining a little longer.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="section-inner">
+    <h2>About</h2>
+    <p class="section-sub">Free Galaxy Zone is a small personal website — a place to collect photos, journeys and pieces of the sky. New moments will be added here as the journey goes on.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <p>Copyright © 2026 Free Galaxy Zone. All rights reserved.</p>
+    <p>Free Galaxy Zone · Welcome to the Infinite Universe.</p>
+  </div>
+</footer>
+
+<script>
+  const canvas = document.getElementById('stars');
+  const ctx = canvas.getContext('2d');
+  let W, H, stars = [], meteors = [];
+
+  function resize() {
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+    stars = [];
+    const count = Math.floor(W * H / 3500);
+    for (let i = 0; i < count; i++) {
+      stars.push({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        r: Math.random() * 1.6 + 0.3,
+        baseA: Math.random() * 0.6 + 0.25,
+        speed: Math.random() * 0.02 + 0.005,
+        phase: Math.random() * Math.PI * 2,
+        twinkle: Math.random() * 0.02 + 0.006,
+        hue: Math.random() < 0.75 ? '255,255,255' : (Math.random() < 0.5 ? '170,200,255' : '255,220,180')
+      });
+    }
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  function spawnMeteor() {
+    const x = Math.random() * W * 0.8 + W * 0.15;
+    meteors.push({ x: x, y: -10, vx: -(Math.random() * 3 + 5), vy: Math.random() * 2 + 3, life: 1 });
+  }
+
+  function draw(t) {
+    ctx.clearRect(0, 0, W, H);
+    for (const s of stars) {
+      const a = s.baseA * (0.55 + 0.45 * Math.sin(t * s.twinkle * 60 + s.phase));
+      s.y += s.speed;
+      if (s.y > H + 2) { s.y = -2; s.x = Math.random() * W; }
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(' + s.hue + ',' + Math.max(a, 0.05) + ')';
+      ctx.shadowColor = 'rgba(' + s.hue + ',0.9)';
+      ctx.shadowBlur = 6;
+      ctx.fill();
+    }
+    ctx.shadowBlur = 0;
+    if (Math.random() < 0.004 && meteors.length < 2) spawnMeteor();
+    meteors = meteors.filter(m => m.life > 0);
+    for (const m of meteors) {
+      m.x += m.vx; m.y += m.vy; m.life -= 0.012;
+      const grad = ctx.createLinearGradient(m.x, m.y, m.x - m.vx * 12, m.y - m.vy * 12);
+      grad.addColorStop(0, 'rgba(255,255,255,' + (0.9 * m.life) + ')');
+      grad.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.strokeStyle = grad;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(m.x, m.y);
+      ctx.lineTo(m.x - m.vx * 12, m.y - m.vy * 12);
+      ctx.stroke();
+    }
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+
+  /* ---- Video fullscreen ---- */
+  function openVideoFullscreen(video, landscape) {
+    if (video.requestFullscreen) video.requestFullscreen();
+    else if (video.webkitEnterFullscreen) video.webkitEnterFullscreen();
+    else if (video.webkitRequestFullscreen) video.webkitRequestFullscreen();
+    if (landscape && screen.orientation && screen.orientation.lock) {
+      screen.orientation.lock('landscape').catch(function(){});
+    }
+    video.play();
+  }
+  document.getElementById('beachFs').addEventListener('click', function(){ openVideoFullscreen(document.getElementById('beachVideo'), true); });
+</script>
+<div style="text-align:center;padding:20px"><a href="admin.html">作者登录</a></div><script>(function(){function editable(e){var t=e.target;return t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT'||t.isContentEditable);}document.addEventListener('contextmenu',function(e){if(!editable(e))e.preventDefault();});document.addEventListener('copy',function(e){if(!editable(e))e.preventDefault();});document.addEventListener('cut',function(e){if(!editable(e))e.preventDefault();});document.addEventListener('keydown',function(e){if(editable(e))return;var k=(e.key||'').toLowerCase();if((e.ctrlKey||e.metaKey)&&(k==='c'||k==='x'))e.preventDefault();});function protectVideos(){document.querySelectorAll('video').forEach(function(v){v.setAttribute('controlsList','nodownload');try{v.controlsList.add('nodownload');}catch(_){}v.addEventListener('contextmenu',function(e){e.preventDefault();});});}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',protectVideos);else protectVideos();})();</script><div style="position:fixed;right:12px;bottom:12px;background:rgba(0,0,0,.55);color:#fff;padding:6px 10px;border-radius:999px;font-size:12px;z-index:9999">访问量 100386 · 访客 100000</div><script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></body>
+</html>
